@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beşiktaş JK | Şanlı Tarihçe (1903 - Günümüz)</title>
+    <style>
+        /* Genel Stil ve Renk Değişkenleri */
+        :root {
+            --bjk-black: #0a0a0a;
+            --bjk-dark-gray: #1a1a1a;
+            --bjk-white: #ffffff;
+            --bjk-light-gray: #f4f4f4;
+            --bjk-red: #e30a17; /* Türk Bayrağı Kırmızısı */
+            --bjk-gold: #c5a059; /* Şampiyonluk/Tarih Vurgusu */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bjk-light-gray);
+            color: var(--bjk-black);
+            line-height: 1.6;
+        }
+
+        /* Üst Menü (Navbar) */
+        header {
+            background-color: var(--bjk-black);
+            color: var(--bjk-white);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--bjk-red);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--bjk-red);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: var(--bjk-white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--bjk-red);
+        }
+
+        /* Hero (Karşılama) Bölümü */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        repeating-linear-gradient(90deg, #000 0px, #000 40px, #1c1c1c 40px, #1c1c1c 80px);
+            color: var(--bjk-white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-badge {
+            background-color: var(--bjk-red);
+            color: var(--bjk-white);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .hero p {
+            max-width: 700px;
+            font-size: 1.2rem;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--bjk-white);
+            color: var(--bjk-black);
+            padding: 12px 30px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--bjk-red);
+            color: var(--bjk-white);
+        }
+
+        /* Genel Bölüm Ayarları */
+        section {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+
+        /* Kuruluş Hikayesi */
+        .founding-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            background: var(--bjk-white);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            border-left: 6px solid var(--bjk-black);
+        }
+
+        .founding-text h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--bjk-black);
+        }
+
+        .founding-text p {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .founding-quote {
+            background: var(--bjk-black);
+            color: var(--bjk-white);
+            padding: 30px;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        .founding-quote blockquote {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .founding-quote span {
+            color: var(--bjk-gold);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* Zaman Tüneli (Timeline) */
+        .timeline-section {
+            background-color: var(--bjk-black);
+            color: var(--bjk-white);
+            max-width: 100%;
+        }
+
+        .timeline-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--bjk-white);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--bjk-red);
+            border: 4px solid var(--bjk-white);
+            top: 20px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+            text-align: left;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .timeline-content {
+            padding: 20px 25px;
+            background-color: var(--bjk-dark-gray);
+            border-radius: 6px;
+            border: 1px solid #333;
+            transition: transform 0.3s;
+        }
+
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            border-color: var(--bjk-red);
+        }
+
+        .timeline-year {
+            color: var(--bjk-gold);
+            font-weight: 900;
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+        }
+
+        /* Renkler ve Arma Kartları */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--bjk-white);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.06);
+            border-top: 5px solid var(--bjk-black);
+        }
+
+        .card.red-accent {
+            border-top-color: var(--bjk-red);
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        /* Efsaneler & Unutulmazlar */
+        .legends-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .legend-card {
+            background: var(--bjk-black);
+            color: var(--bjk-white);
+            padding: 25px;
+            border-radius: 8px;
+            text-align: center;
+            border-bottom: 4px solid var(--bjk-white);
+        }
+
+        .legend-card h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            color: var(--bjk-gold);
+        }
+
+        .legend-role {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        /* İstatistikler / Kupalar Bandı */
+        .stats-bar {
+            background-color: var(--bjk-red);
+            color: var(--bjk-white);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .stats-grid {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .stat-box h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bjk-black);
+            color: #888;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #222;
+        }
+
+        footer strong {
+            color: var(--bjk-white);
+        }
+
+        /* Mobil Uyumluluk */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.3rem;
+            }
+            .founding-grid {
+                grid-template-columns: 1fr;
+            }
+            .timeline-container::after {
+                left: 31px;
+            }
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            .timeline-item::after {
+                left: 21px;
+            }
+            .left, .right {
+                left: 0;
+                text-align: left;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Üst Menü -->
+    <header>
+        <nav>
+            <div class="logo">BEŞİKTAŞ <span>1903</span></div>
+            <ul class="nav-links">
+                <li><a href="#kurulus">Kuruluş</a></li>
+                <li><a href="#zaman-tuneli">Zaman Tüneli</a></li>
+                <li><a href="#arma-renkler">Arma & Renkler</a></li>
+                <li><a href="#efsaneler">Efsaneler</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Karşılama Ekranı -->
+    <div class="hero">
+        <div class="hero-badge">TÜRKİYE'NİN İLK SPOR KULÜBÜ</div>
+        <h1>ŞEREFİYLE OYNA,<br>HAKKIYLA KAZAN</h1>
+        <p>1903 yılında Serencebey'de bir konak bahçesinde başlayan, Balkan Savaşları'ndan Çanakkale'ye, namağlup şampiyonluklardan Avrupa zaferlerine uzanan 120 yılı aşkın asırlık çınarın hikayesi.</p>
+        <a href="#kurulus" class="btn">Tarihe Yolculuk</a>
+    </div>
+
+    <!-- Kuruluş Hikayesi -->
+    <section id="kurulus">
+        <h2 class="section-title">Doğuş ve Kuruluş</h2>
+        <p class="section-subtitle">Serencebey'den doğan bir spor ve kültür hareketi</p>
+        
+        <div class="founding-grid">
+            <div class="founding-text">
+                <h3>1902 Sonbaharı - 1903 Mart</h3>
+                <p>1902 sonbaharında Beşiktaş Serencebey Mahallesi'nde, Medine Muhafızı Osman Paşa'nın konağının bahçesinde 22 genç toplanarak barfiks, paralel, güreş, halter ve jimnastik çalışmaları yapmaya başladı.</p>
+                <p>İstibdat döneminin baskıcı ortamında toplanmaları dikkat çekse de spor yaptıkları anlaşılınca izin alındı. <strong>Mart 1903</strong>'te özel izinle <em>"Bereket Jimnastik Kulübü"</em> kuruldu.</p>
+                <p>1908'de Meşrutiyet'in ilanıyla spor hareketleri serbestlik kazandı ve kulüp <strong>13 Ocak 1910</strong> tarihinde Beyoğlu Mutasarrıfı Muhittin Bey'in teşvikiyle <strong>Beşiktaş Osmanlı Jimnastik Kulübü</strong> adıyla tescil edilen <strong>ilk Türk spor kulübü</strong> oldu.</p>
+            </div>
+            <div class="founding-quote">
+                <blockquote>"Beşiktaş, sadece bir futbol takımı değil; savaş meydanlarında şehitler vermiş, armasındaki ay-yıldızı bileğinin hakkıyla kazanmış bir halk hareketidir."</blockquote>
+                <span>— Kulüp Tarihi Arşivi</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zaman Tüneli -->
+    <section id="zaman-tuneli" class="timeline-section">
+        <h2 class="section-title" style="color: #fff;">Tarihî Dönüm Noktaları</h2>
+        <p class="section-subtitle" style="color: #bbb;">1903'ten günümüze unutulmaz anlar</p>
+
+        <div class="timeline-container">
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">1903</div>
+                    <h4>Kuruluş</h4>
+                    <p>Mehmet Şamil Bey ve arkadaşları tarafından Bereket Jimnastik Kulübü adıyla temelleri atıldı.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="timeline-year">1910</div>
+                    <h4>İlk Tescilli Türk Kulübü</h4>
+                    <p>Beşiktaş Osmanlı Jimnastik Kulübü adıyla resmi olarak tescil edilen ilk Türk spor kulübü unvanını aldı.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">1911</div>
+                    <h4>Futbol Şubesinin Kuruluşu</h4>
+                    <p>Ahmet Şerafettin Bey (Şeref Bey), Valideçeşme ve Basiret kulüplerini Beşiktaş bünyesinde birleştirerek futbol şubesini kurdu.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="timeline-year">1952</div>
+                    <h4>Armada Ay-Yıldız Onuru</h4>
+                    <p>16 Mayıs 1952'de Yunanistan Milli Takımı ile oynanan maçta Türkiye'yi tek başına temsil etmesi sebebiyle armasına Türk Bayrağı işleme hakkı verildi.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">1984 - 1998</div>
+                    <h4>Süleyman Seba Dönemi</h4>
+                    <p>Onursal Başkan Süleyman Seba liderliğinde kurumsallaşma, tesisleşme ve Türk futboluna damga vuran Gordon Milne'li efsane kadro dönemi yaşandı.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item right">
+                <div class="timeline-content">
+                    <div class="timeline-year">1991 - 1992</div>
+                    <h4>Tek Namağlup Şampiyon</h4>
+                    <p>Türkiye 1. Futbol Ligi tarihinde sezonu hiç yenilgi almadan (Namağlup) tamamlayan ilk ve tek takım olarak tarihe geçti.</p>
+                </div>
+            </div>
+
+            <div class="timeline-item left">
+                <div class="timeline-content">
+                    <div class="timeline-year">2016 - 2018</div>
+                    <h4>Yeni Mabed ve Avrupa Destanı</h4>
+                    <p>Dolmabahçe'de modern stadyumuna kavuşan Beşiktaş, Şampiyonlar Ligi gruplarından namağlup lider çıkan ilk Türk takımı oldu.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arma ve Renkler -->
+    <section id="arma-renkler">
+        <h2 class="section-title">Arma, Renkler ve Semboller</h2>
+        <p class="section-subtitle">Siyah ve Beyazın arkasındaki anlam</p>
+
+        <div class="cards-grid">
+            <div class="card">
+                <h3>Siyah ve Beyaz</h3>
+                <p>İlk renklerinin kırmızı-beyaz olduğu yönünde rivayetler bulunsa da kulüp kayıtlarına göre Beşiktaş'ın renkleri kurulduğu günden beri <strong>Siyah ve Beyaz</strong>'dır. Doğadaki iki zıt rengin birleşimi asaleti ve sadeliği temsil eder.</p>
+            </div>
+
+            <div class="card red-accent">
+                <h3>Armadaki Türk Bayrağı</h3>
+                <p>Beşiktaş, armasında <strong>Ay-Yıldız</strong> taşıma iznine sahip tek Türk kulübüdür. 1952'de milli maçta Türkiye'yi kulüp takımı olarak temsil etmesi üzerine Bakanlar Kurulu kararıyla bu onura layık görülmüştür.</p>
+            </div>
+
+            <div class="card">
+                <h3>Kara Kartal</h3>
+                <p>19 Ocak 1941'de Süleyman Seba'nın da oynadığı maçta Beşiktaş'ın fırtına gibi hücumları üzerine tribündeki balıkçı Mehmet Galin'in <em>"Haydi Kara Kartallar, hücum edin Kara Kartallar!"</em> tezahüratı kulübün efsanevi sembolü olmuştur.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- İstatistik Bandı -->
+    <div class="stats-bar">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h2>1903</h2>
+                <p>Kuruluş Yılı</p>
+            </div>
+            <div class="stat-box">
+                <h2>21</h2>
+                <p>Süper Lig Şampiyonluğu</p>
+            </div>
+            <div class="stat-box">
+                <h2>1</h2>
+                <p>Namağlup Şampiyonluk</p>
+            </div>
+            <div class="stat-box">
+                <h2>∞</h2>
+                <p>Çarşı ve Taraftar Tutkusu</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Efsaneler -->
+    <section id="efsaneler">
+        <h2 class="section-title">Unutulmaz Efsaneler</h2>
+        <p class="section-subtitle">Kulüp tarihine adını altın harflerle yazdıran isimler</p>
+
+        <div class="legends-grid">
+            <div class="legend-card">
+                <h4>Süleyman Seba</h4>
+                <div class="legend-role">Onursal Başkan</div>
+                <p>Futbolculuğundan başkanlığına kadar ömrünü Beşiktaş'a adamış, beyefendiliği ve ilkeleriyle kulüp kültürünün mimarı.</p>
+            </div>
+
+            <div class="legend-card">
+                <h4>Hakkı Yeten (Baba Hakkı)</h4>
+                <div class="legend-role">Efsane Kaptan & Başkan</div>
+                <p>17 yıl boyunca Beşiktaş formasıyla 439 maçta 382 gol atan, otoritesi ve kulüp sevgisiyle efsaneleşen büyük kaptan.</p>
+            </div>
+
+            <div class="legend-card">
+                <h4>Şeref Bey</h4>
+                <div class="legend-role">Futbol Şubesi Kurucusu</div>
+                <p>Beşiktaş futbolunun kurucusu, ilk kaptanı ve eski Şeref Stadı'na adını veren büyük spor adamı.</p>
+            </div>
+
+            <div class="legend-card">
+                <h4>Metin - Ali - Feyyaz</h4>
+                <div class="legend-role">Efsane Üçlü</div>
+                <p>80'lerin sonu ve 90'ların başında üst üste gelen şampiyonlukların ve namağlup sezonun unutulmaz gol ayakları.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alt Bilgi (Footer) -->
+    <footer>
+        <p><strong>Beşiktaş Jimnastik Kulübü Tarihçe Portalı</strong> &copy; 2026</p>
+        <p style="font-size: 0.85rem; margin-top: 5px;">"Beşiktaş'ı üzmesinler..." — Süleyman Seba</p>
+    </footer>
+
+</body>
+</html>
